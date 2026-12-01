@@ -36,7 +36,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 hr{border:0;border-top:1px solid var(--rule)}
 
 /* En-tête */
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
 nav{display:flex;gap:24px}
 nav a:hover{text-decoration:underline;text-underline-offset:3px}
 
@@ -64,9 +64,13 @@ h1{font-weight:500;font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacin
   height:auto;                            /* hauteur automatique : l'image est affichée en entier */
   max-width:100%;
   object-fit:contain;                     /* jamais recadrée */
-  margin-top:calc(-1 * clamp(40px,8vw,90px)); /* remonte l'image sur le titre : augmente pour chevaucher plus */
+  margin-top:calc(-1 * (clamp(40px,8vw,90px) + 90px)); /* remonte l'image sur le titre (90px de plus) */
+  pointer-events:none;                    /* l'image ne bloque ni clics ni sélection du reste du site */
   /* filter:grayscale(1) contrast(1.1);  <- à décommenter pour un rendu noir et blanc */
 }
+
+/* Tout le reste du site passe au-dessus de l'image (z-index 3 > image z-index 2) ; seul le titre h1 (z-index 1) reste sous l'image */
+.tag,section,footer{position:relative;z-index:3}
 
 /* Sections */
 section{padding:48px 0;border-top:1px solid var(--rule)}
