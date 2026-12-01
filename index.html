@@ -55,7 +55,13 @@ h1{font-weight:500;font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacin
   overflow:hidden;
 }
 .banner::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 80% 70%,transparent 0 18px,rgba(255,255,255,.18) 24px 28px,transparent 34px 46px)}
-
+.hero-img{
+  display:block;
+  width:100%;
+  height:clamp(140px,22vw,240px);
+  object-fit:cover;      /* recadre sans déformer */
+  /* filter:grayscale(1) contrast(1.1);  <- à décommenter pour un rendu noir et blanc, plus tract */
+}
 /* Sections */
 section{padding:48px 0;border-top:1px solid var(--rule)}
 .hero + .banner + section{margin-top:18px}
