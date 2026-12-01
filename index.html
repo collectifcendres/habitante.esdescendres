@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collectif Cendres – Logement temporaire</title>
+<meta name="description" content="Collectif Cendres est une association qui propose des solutions de logement temporaire à celles et ceux qui en ont besoin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#7d8467;
+  --paper:#f6f5ee;
+  --ink:#111;
+  --mute:#b9b8b0;
+  --rule:#a9a89f;
+  --pad:clamp(16px,2.4vw,28px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--olive);
+  color:var(--ink);
+  font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  padding:clamp(0px,5vw,64px) clamp(0px,12vw,200px) 0;
+}
+.page{background:var(--paper);max-width:1100px;margin:0 auto;padding:0 var(--pad) 40px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.small{font-size:10px;letter-spacing:.02em;text-transform:uppercase;line-height:1.5}
+.link{font-size:10px;text-transform:uppercase;letter-spacing:.02em;background:none;border:0;cursor:pointer;font-family:inherit;color:inherit}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+hr{border:0;border-top:1px solid var(--rule)}
+
+/* En-tête */
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+nav{display:flex;gap:24px}
+nav a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Hero */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:44px 0 18px}
+h1{font-weight:500;font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacing:-.045em}
+.tag{max-width:190px;text-align:right}
+.banner{
+  height:clamp(140px,22vw,240px);
+  background:
+    repeating-radial-gradient(ellipse at 20% 30%,#1b1b1b 0 14px,#6a6a66 22px 30px,#1b1b1b 40px 48px),
+    #222;
+  background-blend-mode:normal;
+  filter:contrast(1.1) grayscale(1);
+  position:relative;
+  overflow:hidden;
+}
+.banner::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 80% 70%,transparent 0 18px,rgba(255,255,255,.18) 24px 28px,transparent 34px 46px)}
+
+/* Sections */
+section{padding:48px 0;border-top:1px solid var(--rule)}
+.hero + .banner + section{margin-top:18px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about p{font-size:11px;line-height:1.55;margin-bottom:12px;max-width:52ch}
+.about .link{margin-top:14px;display:inline-block}
+.statement{font-size:clamp(24px,3.4vw,38px);font-weight:500;letter-spacing:-.035em;line-height:1.05;max-width:20em}
+
+/* Grille de 4 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:56px}
+.card .ph{aspect-ratio:2/3;display:flex;align-items:flex-end;padding:12px;color:var(--paper);font-size:15px;line-height:1.15;letter-spacing:-.02em;font-weight:500}
+.card:nth-child(1) .ph{background:linear-gradient(170deg,#8a9279,#4d5540)}
+.card:nth-child(2) .ph{background:linear-gradient(170deg,#c9c3b2,#8a8372);color:var(--ink)}
+.card:nth-child(3) .ph{background:linear-gradient(170deg,#3b4a50,#1f2a2e)}
+.card:nth-child(4) .ph{background:linear-gradient(170deg,#d9a53a,#9c6b17)}
+.card p.small{margin-top:10px}
+
+/* Services */
+.services{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start;padding:22px 0;cursor:pointer;color:var(--mute);transition:color .25s}
+.row h3{font-weight:500;font-size:clamp(24px,3.2vw,34px);letter-spacing:-.04em;line-height:1}
+.row p{font-size:10px;line-height:1.5;max-width:30ch;opacity:.0;transition:opacity .25s}
+.row .link{text-align:right;opacity:0;transition:opacity .25s}
+.row:hover,.row.open,.row:focus-within{color:var(--ink)}
+.row:hover p,.row.open p,.row:hover .link,.row.open .link,.row:focus-within p,.row:focus-within .link{opacity:1}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+form{display:grid;gap:22px}
+label{display:grid;gap:6px}
+input,textarea,select{
+  font:inherit;font-size:14px;color:var(--ink);background:transparent;
+  border:0;border-bottom:1px solid var(--ink);padding:8px 0;border-radius:0;width:100%
+}
+textarea{min-height:120px;resize:vertical}
+button.send{
+  justify-self:start;font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.02em;
+  background:var(--ink);color:var(--paper);border:0;padding:14px 22px;cursor:pointer
+}
+button.send:disabled{opacity:.5;cursor:wait}
+.status{font-size:12px;min-height:1.5em}
+.status.err{color:#9b2c1d}
+.hp{position:absolute;left:-9999px}
+
+footer{padding-top:28px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .hero{flex-direction:column;align-items:flex-start}
+  .tag{text-align:left;max-width:none}
+  .about,.contact{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:1fr}
+  .row p,.row .link{opacity:1}
+  .row .link{text-align:left}
+  .row{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="small" href="#top">Collectif Cendres</a>
+    <nav class="small" aria-label="Navigation principale">
+      <a href="#association">L’association</a>
+      <a href="#aides">Nos aides</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>Nous sommes<br>Collectif Cendres.</h1>
+      <p class="small tag">Logement temporaire<br>pour celles et ceux<br>qui repartent de zéro.</p>
+    </div>
+    <div class="banner" role="img" aria-label="Motif abstrait de reflets sur l’eau"></div>
+
+    <section id="association" class="about">
+      <p class="small">L’association</p>
+      <div>
+        <p>Collectif Cendres est une association qui met en relation des personnes sans solution de logement avec des hébergements temporaires : chambres chez l’habitant, logements vacants, places en colocation solidaire.</p>
+        <p>Nous accompagnons chaque personne le temps nécessaire pour retrouver un point d’appui : stabilité, démarches administratives, orientation vers un logement durable. Chaque situation est écoutée, aucune n’est traitée comme un dossier de plus.</p>
+        <a class="link" href="#contact">( Nous écrire )</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="statement">Un toit, même provisoire, change la suite de l’histoire.</h2>
+      <div class="grid">
+        <article class="card"><div class="ph">Urgence</div><p class="small">( 01 ) Mise à l’abri sous 48 h</p></article>
+        <article class="card"><div class="ph">Relais</div><p class="small">( 02 ) Séjours de 1 à 6 mois</p></article>
+        <article class="card"><div class="ph">Colocation</div><p class="small">( 03 ) Vivre à plusieurs, solidaire</p></article>
+        <article class="card"><div class="ph">Sortie</div><p class="small">( 04 ) Vers un logement durable</p></article>
+      </div>
+    </section>
+
+    <section id="aides" style="padding-top:0">
+      <div class="services">
+        <div class="row" tabindex="0">
+          <h3>Hébergement d’urgence</h3>
+          <p>Une place pour quelques nuits, le temps de souffler et de trouver une solution.</p>
+          <a class="link" href="#contact">( En savoir plus )</a>
+        </div>
+        <div class="row" tabindex="0">
+          <h3>Logement relais</h3>
+          <p>Un logement partagé ou individuel pour plusieurs semaines, avec un référent.</p>
+          <a class="link" href="#contact">( En savoir plus )</a>
+        </div>
+        <div class="row" tabindex="0">
+          <h3>Accompagnement</h3>
+          <p>Aide aux démarches, au dossier de logement et à la recherche d’emploi.</p>
+          <a class="link" href="#contact">( En savoir plus )</a>
+        </div>
+        <div class="row" tabindex="0">
+          <h3>Devenir hôte</h3>
+          <p>Vous avez une chambre ou un logement vacant ? Proposez-le à une personne en besoin.</p>
+          <a class="link" href="#contact">( En savoir plus )</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div>
+        <h2 class="statement" style="font-size:clamp(24px,3vw,34px)">Besoin d’un logement, ou envie d’en proposer un ?</h2>
+        <p class="small" style="margin-top:18px;max-width:34ch">Écrivez-nous. Votre message arrive directement à l’équipe et nous répondons dès que possible.</p>
+      </div>
+
+      <form id="form" novalidate>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label><span class="small">Nom</span><input type="text" name="nom" required autocomplete="name"></label>
+        <label><span class="small">Adresse e-mail</span><input type="email" name="email" required autocomplete="email"></label>
+        <label><span class="small">Votre demande</span>
+          <select name="sujet">
+            <option>Je cherche un logement temporaire</option>
+            <option>Je souhaite proposer un logement</option>
+            <option>Je veux devenir bénévole</option>
+            <option>Autre question</option>
+          </select>
+        </label>
+        <label><span class="small">Message</span><textarea name="message" required></textarea></label>
+        <button class="send" type="submit">Envoyer le message</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="small">
+    <span>© Collectif Cendres</span>
+    <span>collectifcendres@proton.me</span>
+  </footer>
+</div>
+
+<script>
+// Le formulaire envoie les messages à cette adresse via le service gratuit FormSubmit.
+const DEST = "collectifcendres@proton.me";
+
+const form = document.getElementById("form");
+const statusEl = document.getElementById("status");
+const btn = form.querySelector("button.send");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  statusEl.className = "status";
+  statusEl.textContent = "";
+
+  if (!form.checkValidity()) {
+    statusEl.className = "status err";
+    statusEl.textContent = "Merci de remplir votre nom, une adresse e-mail valide et un message.";
+    return;
+  }
+
+  const data = Object.fromEntries(new FormData(form));
+  data._subject = "Nouveau message – " + data.sujet;
+  data._replyto = data.email;
+  data._template = "table";
+  data._captcha = "false";
+
+  btn.disabled = true;
+  btn.textContent = "Envoi en cours";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + DEST, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    const out = await res.json();
+    if (!res.ok || out.success === "false") throw new Error();
+    form.reset();
+    statusEl.textContent = "Message envoyé. Nous vous répondons dès que possible.";
+  } catch (err) {
+    statusEl.className = "status err";
+    statusEl.textContent = "L’envoi a échoué. Réessayez, ou écrivez-nous directement à " + DEST + ".";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Envoyer le message";
+  }
+});
+
+// Sur mobile, un appui ouvre ou ferme une ligne de la liste.
+document.querySelectorAll(".row").forEach(r => r.addEventListener("click", () => r.classList.toggle("open")));
+</script>
+</body>
+</html>
