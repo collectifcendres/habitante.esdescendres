@@ -61,8 +61,9 @@ h1{font-weight:500;font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacin
   position:relative;
   z-index:2;                              /* au-dessus du titre (h1 = z-index 1) */
   width:100%;
-  height:clamp(140px,22vw,240px);
-  object-fit:cover;                       /* recadre sans déformer */
+  height:auto;                            /* hauteur automatique : l'image est affichée en entier */
+  max-width:100%;
+  object-fit:contain;                     /* jamais recadrée */
   margin-top:calc(-1 * clamp(40px,8vw,90px)); /* remonte l'image sur le titre : augmente pour chevaucher plus */
   /* filter:grayscale(1) contrast(1.1);  <- à décommenter pour un rendu noir et blanc */
 }
