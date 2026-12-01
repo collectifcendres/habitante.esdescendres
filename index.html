@@ -42,7 +42,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Hero */
 .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:44px 0 18px}
-h1{font-weight:500;font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacing:-.045em}
+h1{font-weight:500;font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacing:-.045em;position:relative;z-index:1}
 .tag{max-width:260px;text-align:right}
 .banner{
   height:clamp(140px,22vw,240px);
@@ -55,13 +55,18 @@ h1{font-weight:500;font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacin
   overflow:hidden;
 }
 .banner::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 80% 70%,transparent 0 18px,rgba(255,255,255,.18) 24px 28px,transparent 34px 46px)}
+
 .hero-img{
   display:block;
+  position:relative;
+  z-index:2;                              /* au-dessus du titre (h1 = z-index 1) */
   width:100%;
   height:clamp(140px,22vw,240px);
-  object-fit:cover;      /* recadre sans déformer */
-  /* filter:grayscale(1) contrast(1.1);  <- à décommenter pour un rendu noir et blanc, plus tract */
+  object-fit:cover;                       /* recadre sans déformer */
+  margin-top:calc(-1 * clamp(40px,8vw,90px)); /* remonte l'image sur le titre : augmente pour chevaucher plus */
+  /* filter:grayscale(1) contrast(1.1);  <- à décommenter pour un rendu noir et blanc */
 }
+
 /* Sections */
 section{padding:48px 0;border-top:1px solid var(--rule)}
 .hero + .banner + section{margin-top:18px}
@@ -138,8 +143,8 @@ footer{padding-top:28px;border-top:1px solid var(--rule);display:flex;justify-co
       <h1>Habitant.es<br>Des Cendres.</h1>
       <p class="small tag">Un toit pour toustes,<br>avec ou sans papiers.<br>Pas de murs vides<br>pendant que des gens dorment dehors.</p>
     </div>
-    <img class="hero-img" src="Sans titre-2.png" alt="Description de la photo">
-    
+    <img class="hero-img" src="Sans titre-2.png" alt="Description de l’image">
+
     <section id="association" class="about">
       <p class="small">L’association</p>
       <div>
