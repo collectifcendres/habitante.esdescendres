@@ -12,7 +12,6 @@
 <style>
 :root{
   --acid:#00f328;      /* vert acide (même vert que l'image) */
-  --pink:#ff2e7e;      /* rose choc */
   --paper:#f4f1e8;
   --ink:#0a0a0a;
   --mute:#9b9a90;
@@ -30,13 +29,14 @@ body{
   padding:clamp(0px,4vw,48px) clamp(0px,10vw,160px) clamp(0px,4vw,48px);
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:var(--pink);color:#fff}
+::selection{background:var(--acid);color:var(--ink)}
 .page{background:var(--paper);max-width:1100px;margin:0 auto;padding:0 var(--pad) 40px;border:var(--b) solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.row:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.row:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header a:focus-visible,footer a:focus-visible{outline-color:var(--acid)}
 .small{font-size:11px;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;font-weight:500}
 .link{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:none;border:0;cursor:pointer;font-family:inherit;color:inherit}
-.link:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--pink)}
+.link:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 mark{background:var(--acid);color:var(--ink);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* En-tête noir */
@@ -47,7 +47,7 @@ nav a{padding:4px 10px;font-weight:900}
 nav a:hover,header > a:hover{background:var(--acid);color:var(--ink)}
 
 /* Bandeau défilant */
-.ticker{position:relative;z-index:3;margin:0 calc(-1 * var(--pad));background:var(--pink);color:#fff;overflow:hidden;border-bottom:var(--b) solid var(--ink);white-space:nowrap}
+.ticker{position:relative;z-index:3;margin:0 calc(-1 * var(--pad));background:var(--acid);color:var(--ink);overflow:hidden;border-bottom:var(--b) solid var(--ink);white-space:nowrap}
 .ticker-track{display:inline-flex;animation:scroll 28s linear infinite;padding:9px 0}
 .ticker span{font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-right:2.2em}
 @keyframes scroll{to{transform:translateX(-50%)}}
@@ -55,7 +55,6 @@ nav a:hover,header > a:hover{background:var(--acid);color:var(--ink)}
 /* Hero */
 .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:48px 0 18px}
 h1{font-weight:900;text-transform:uppercase;font-size:clamp(44px,10.5vw,124px);line-height:.88;letter-spacing:-.055em;position:relative;z-index:1}
-h1 em{font-style:normal;background:var(--ink);color:var(--acid);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero-visual{
   --lift:calc(clamp(40px,8vw,90px) + 90px);   /* de combien l'image remonte sur le titre */
   position:relative;
@@ -71,7 +70,7 @@ h1 em{font-style:normal;background:var(--ink);color:var(--acid);padding:0 .1em;-
   max-width:100%;
   object-fit:contain;
 }
-.tag{display:inline-block;margin:22px 0 0 4px;padding:12px 16px;background:var(--ink);color:var(--acid);font-weight:900;font-size:12px;transform:rotate(-1.2deg);box-shadow:5px 5px 0 var(--pink)}
+.tag{display:inline-block;margin:22px 0 0 4px;padding:12px 16px;background:var(--ink);color:var(--acid);font-weight:900;font-size:12px;transform:rotate(-1.2deg);box-shadow:5px 5px 0 var(--acid)}
 
 /* Tout le reste du site passe au-dessus de l'image */
 .tag,section,footer{position:relative;z-index:3}
@@ -81,8 +80,6 @@ section{padding:56px 0;border-top:var(--b) solid var(--ink);scroll-margin-top:12
 .about{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .about > .small{font-weight:900;font-size:13px}
 .about p{font-size:12.5px;line-height:1.55;margin-bottom:12px;max-width:52ch}
-.about .link{margin-top:14px;display:inline-block;background:var(--ink);color:var(--acid);padding:12px 18px;box-shadow:5px 5px 0 var(--pink);transition:transform .15s,box-shadow .15s}
-.about .link:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--pink);text-decoration:none}
 .statement{font-size:clamp(28px,4.6vw,54px);font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.98;max-width:18em}
 
 /* Grille de 4 dalles */
@@ -109,9 +106,9 @@ section{padding:56px 0;border-top:var(--b) solid var(--ink);scroll-margin-top:12
   background-repeat:no-repeat;
 }
 .card:nth-child(1){--fb:linear-gradient(170deg,#00f328,#04520f)}
-.card:nth-child(2){--fb:linear-gradient(170deg,#ff2e7e,#7a0a3a)}
-.card:nth-child(3){--fb:linear-gradient(170deg,#2b3a41,#0a0f12)}
-.card:nth-child(4){--fb:linear-gradient(170deg,#ffb800,#a14a00)}
+.card:nth-child(2){--fb:linear-gradient(170deg,#f4f1e8,#8f8e86)}
+.card:nth-child(3){--fb:linear-gradient(170deg,#2b2b2b,#0a0a0a)}
+.card:nth-child(4){--fb:linear-gradient(170deg,#04520f,#0a0a0a)}
 .card p.small{margin-top:14px;font-weight:500}
 
 /* Nos actions */
@@ -140,10 +137,10 @@ button.send{
   background:var(--acid);color:var(--ink);border:var(--b) solid var(--ink);padding:16px 26px;cursor:pointer;
   box-shadow:6px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s
 }
-button.send:hover{background:var(--pink);color:#fff;transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+button.send:hover{background:var(--ink);color:var(--acid);transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
 button.send:disabled{opacity:.5;cursor:wait}
 .status{font-size:13px;font-weight:500;min-height:1.5em}
-.status.err{color:#c0102e;font-weight:900}
+.status.err{color:var(--ink);font-weight:900;background:var(--acid);display:inline-block;padding:2px 8px}
 .hp{position:absolute;left:-9999px}
 
 footer{margin:0 calc(-1 * var(--pad));padding:22px var(--pad) 0;padding-bottom:22px;background:var(--ink);color:var(--acid);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:900;margin-bottom:-40px}
@@ -188,7 +185,7 @@ footer a:hover{background:var(--acid);color:var(--ink)}
 
   <main id="top">
     <div class="hero">
-      <h1>Habitant.es<br>Des <em>Cendres.</em></h1>
+      <h1>Habitant.es<br>Des Cendres.</h1>
     </div>
     <div class="hero-visual"><img class="hero-img" src="Sans titre-2.png" alt="Illustration du collectif Habitant.es des Cendres"></div>
     <p class="small tag">Un toit pour toustes, avec ou sans papiers.<br>Pas de murs vides pendant que des gens dorment dehors.</p>
@@ -199,7 +196,6 @@ footer a:hover{background:var(--acid);color:var(--ink)}
         <p>Habitant.es des Cendres est une association qui milite pour <mark>l’occupation systématique des espaces vides</mark> à Bruxelles. Laisser un bâtiment vide pour spéculer pendant que des personnes dorment dehors est un choix politique, et nous le combattons.</p>
         <p>Par l’action directe, nous créons des espaces d’autonomie, loin des logiques humanitaires et infantilisantes. <mark>Le logement est un droit, pas une marchandise</mark> : pour toustes, avec ou sans papiers.</p>
         <p>Nous accompagnons des collectifs le temps nécessaire pour retrouver un point d’appui : stabilité, démarches administratives.</p>
-        <a class="link" href="#contact">( Rejoindre la lutte )</a>
       </div>
     </section>
 
