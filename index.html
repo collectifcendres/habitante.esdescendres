@@ -114,6 +114,14 @@ section{padding:56px 0;border-top:var(--b) solid var(--ink);scroll-margin-top:12
 .card:nth-child(4){--fb:linear-gradient(170deg,#04520f,#0a0a0a)}
 .card p.small{margin-top:14px;font-weight:500}
 
+/* Galerie défilante */
+.gallery{padding:40px 0;overflow:hidden}
+.gallery-track{display:flex;width:max-content;margin-left:calc(-1 * var(--pad));animation:gallery-scroll 70s linear infinite}
+.gallery:hover .gallery-track{animation-play-state:paused}
+.gallery-set{display:flex;gap:12px;padding-right:12px}
+.gallery-set img{display:block;height:clamp(180px,26vw,300px);width:auto;border:var(--b) solid var(--ink);box-shadow:5px 5px 0 var(--ink);flex:none}
+@keyframes gallery-scroll{to{transform:translateX(-50%)}}
+
 /* Nos actions */
 .services{border-top:var(--b) solid var(--ink)}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start;padding:24px 14px;cursor:pointer;color:var(--mute);transition:color .2s,background .2s;border-bottom:var(--b) solid var(--ink)}
@@ -162,6 +170,8 @@ footer a:hover{background:var(--acid);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
   .ticker-track{animation:none}
+  .gallery{overflow-x:auto}
+  .gallery-track{animation:none;margin-left:0}
 }
 </style>
 </head>
@@ -209,6 +219,13 @@ footer a:hover{background:var(--acid);color:var(--ink)}
         <article class="card"><div class="ph" style="--img:url('soutenir.jpg')">Soutenir</div><p class="small">( 02 ) Nous appuyons les collectifs, nous ne les remplaçons pas</p></article>
         <article class="card"><div class="ph" style="--img:url('autonomiser.jpg')">Autonomiser</div><p class="small">( 03 ) Des collectifs qui s’organisent et décident eux-mêmes</p></article>
         <article class="card"><div class="ph" style="--img:url('rester2.jpg')">Rester</div><p class="small">( 04 ) Tenir dans la durée, ensemble</p></article>
+      </div>
+    </section>
+
+    <section class="gallery" aria-label="Galerie photo">
+      <div class="gallery-track">
+        <div class="gallery-set"><img src="gallerie/galerie%20(1).jpeg" alt="Photo 1 du collectif" decoding="async"><img src="gallerie/galerie%20(2).jpeg" alt="Photo 2 du collectif" decoding="async"><img src="gallerie/galerie%20(3).jpeg" alt="Photo 3 du collectif" decoding="async"><img src="gallerie/galerie%20(4).jpeg" alt="Photo 4 du collectif" decoding="async"><img src="gallerie/galerie%20(5).jpeg" alt="Photo 5 du collectif" decoding="async"><img src="gallerie/galerie%20(6).jpeg" alt="Photo 6 du collectif" decoding="async"><img src="gallerie/galerie%20(7).jpeg" alt="Photo 7 du collectif" decoding="async"><img src="gallerie/galerie%20(8).jpeg" alt="Photo 8 du collectif" decoding="async"><img src="gallerie/galerie%20(9).jpeg" alt="Photo 9 du collectif" decoding="async"><img src="gallerie/galerie%20(10).jpeg" alt="Photo 10 du collectif" decoding="async"><img src="gallerie/galerie%20(11).jpeg" alt="Photo 11 du collectif" decoding="async"><img src="gallerie/galerie%20(12).jpeg" alt="Photo 12 du collectif" decoding="async"></div>
+        <div class="gallery-set" aria-hidden="true"><img src="gallerie/galerie%20(1).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(2).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(3).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(4).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(5).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(6).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(7).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(8).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(9).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(10).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(11).jpeg" alt="" decoding="async"><img src="gallerie/galerie%20(12).jpeg" alt="" decoding="async"></div>
       </div>
     </section>
 
