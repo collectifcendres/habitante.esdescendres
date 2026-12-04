@@ -137,6 +137,12 @@ section{padding:56px 0;border-top:var(--b) solid var(--ink);scroll-margin-top:12
 .row:hover,.row.open,.row:focus-within{background:var(--ink);color:var(--acid)}
 .row:hover p,.row.open p,.row:hover .link,.row.open .link,.row:focus-within p,.row:focus-within .link{opacity:1}
 
+/* Ligne « visites domiciliaires » : texte sur toute la largeur */
+.row-full p{grid-column:1/-1;max-width:none;font-size:13px;line-height:1.7}
+.row-full p span{display:block;margin-top:1.2em}
+.row-full p span:first-child{margin-top:0}
+.row-full .link{grid-column:1/-1;text-align:left}
+
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 form{display:grid;gap:22px}
@@ -237,18 +243,23 @@ footer a:hover{background:var(--acid);color:var(--ink)}
 
     <section id="aides" style="padding-top:0;border-top:0">
       <div class="services">
-        <div class="row row-wide" tabindex="0" role="button" aria-expanded="false">
+        <div class="row row-wide row-full" tabindex="0" role="button" aria-expanded="false">
           <h3><a class="row-link" href="https://stuut.info/Mobilisation-contre-les-rafles-de-personnes-sans-papiers-14588#C-EST-QUOI-CETTE-LOI" target="_blank" rel="noopener noreferrer">Résistance face aux visites domiciliaires</a></h3>
-          <p>Face aux visites domiciliaires, personne ne reste isolé·e : on s’organise et on se défend collectivement.raccourci ce texte et fait en un plus cinglant : Concrètement, la police pourrait entrer de force dans un lieu de résidence, et pas seulement un domicile légal, dès lors qu’une personne dite en « séjour irrégulier » pourrait s’y trouver, même temporairement, dans le but de l’arrêter et de faciliter son expulsion. De plus, ces perquisitions qui ne disent pas leur nom, se réaliseront selon des critères extrêmement flous, comme la notion de «trouble à l’ordre public». Si une personne est soupçonnée de criminalité ou représente une menace pour la sécurité nationale, des procédures pénales permettent déjà d’entrer dans un domicile, de perquisitionner et d’arrêter l’individu et certains aspects de ces dernières sont déjà dénoncés comme abusifs et autoritaires. Elles se déroulent sous le contrôle d’un·e juge d’instruction, avec des possibilités de recours.
-Le projet crée donc autre chose : un outil de police migratoire, appliqué à des personnes qui ne sont pas poursuivies pénalement, sur base de critères flous et arbitraires qui va directement servir à la machine à déporter belge.&#x20;</p>
+          <p>
+            <span>Face aux visites domiciliaires, personne ne reste isolé·e : on s’organise et on se défend collectivement.</span>
+            <span>Concrètement, la police pourrait entrer de force dans un lieu de résidence, et pas seulement un domicile légal, dès lors qu’une personne dite en « séjour irrégulier » pourrait s’y trouver, même temporairement, dans le but de l’arrêter et de faciliter son expulsion.</span>
+            <span>De plus, ces perquisitions qui ne disent pas leur nom, se réaliseront selon des critères extrêmement flous, comme la notion de « trouble à l’ordre public ».</span>
+            <span>Si une personne est soupçonnée de criminalité ou représente une menace pour la sécurité nationale, des procédures pénales permettent déjà d’entrer dans un domicile, de perquisitionner et d’arrêter l’individu, et certains aspects de ces dernières sont déjà dénoncés comme abusifs et autoritaires. Elles se déroulent sous le contrôle d’un·e juge d’instruction, avec des possibilités de recours.</span>
+            <span>Le projet crée donc autre chose : un outil de police migratoire, appliqué à des personnes qui ne sont pas poursuivies pénalement, sur base de critères flous et arbitraires, qui va directement servir à la machine à déporter belge.</span>
+          </p>
           <a class="link" href="https://stuut.info/Mobilisation-contre-les-rafles-de-personnes-sans-papiers-14588#C-EST-QUOI-CETTE-LOI" target="_blank" rel="noopener noreferrer">( En savoir plus )</a>
         </div>
-        <div class="row row-wide" tabindex="0" role="button" aria-expanded="false">
+        <div class="row row-wide row-full" tabindex="0" role="button" aria-expanded="false">
           <h3>Logements autonomes</h3>
           <p>Des logements partagés ou individuels, pour plusieurs semaines, gérés collectivement et avec un·e référent·e.</p>
           <a class="link" href="#contact">( En savoir plus )</a>
         </div>
-        <div class="row row-wide" tabindex="0" role="button" aria-expanded="false">
+        <div class="row row-wide row-full" tabindex="0" role="button" aria-expanded="false">
           <h3>Accompagnement</h3>
           <p>Aide aux démarches, signatures de convention, aides techniques : un soutien entre égaux, jamais de charité.</p>
           <a class="link" href="#contact">( En savoir plus )</a>
