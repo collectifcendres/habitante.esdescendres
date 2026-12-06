@@ -153,14 +153,24 @@ section{padding:56px 0;border-top:var(--b) solid var(--ink);scroll-margin-top:12
 .row p span:first-child{margin-top:0}
 .row .link{display:inline-block;margin-top:18px;opacity:0;transition:opacity .35s}
 
+/* Projet Bedbug : texte à gauche, logo carré (1000 × 1000 px) à droite */
+.row-split{display:grid;grid-template-columns:minmax(0,1fr) clamp(160px,22vw,260px);gap:28px;align-items:start}
+.row-text{grid-column:1;grid-row:1}
+.row-logo{grid-column:2;grid-row:1;position:relative;width:100%;aspect-ratio:1/1;border:var(--b) dashed var(--acid);opacity:0;transition:opacity .35s}
+.row-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.row-logo:has(img){border-style:solid;border-color:transparent}  /* le cadre en pointillés (emplacement vide) disparaît dès que l'image est chargée */
+
+.row-actions{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:18px}
+.row-actions .link{margin-top:0}
+
 /* Ouverture : clic ou touche (.open), navigation au clavier, et survol (souris uniquement) */
 .row.open,.row:focus-visible,.row:has(:focus-visible){background:var(--ink);color:var(--acid)}
 .row.open .row-body,.row:focus-visible .row-body,.row:has(:focus-visible) .row-body{grid-template-rows:1fr}
-.row.open p,.row.open .link,.row:focus-visible p,.row:focus-visible .link,.row:has(:focus-visible) p,.row:has(:focus-visible) .link{opacity:1}
+.row.open p,.row.open .link,.row.open .row-logo,.row:focus-visible p,.row:focus-visible .link,.row:focus-visible .row-logo,.row:has(:focus-visible) p,.row:has(:focus-visible) .link,.row:has(:focus-visible) .row-logo{opacity:1}
 @media (hover:hover){
   .row:hover{background:var(--ink);color:var(--acid)}
   .row:hover .row-body{grid-template-rows:1fr}
-  .row:hover p,.row:hover .link{opacity:1}
+  .row:hover p,.row:hover .link,.row:hover .row-logo{opacity:1}
 }
 
 /* Contact */
@@ -196,6 +206,9 @@ footer a:hover{background:var(--acid);color:var(--ink)}
   .about,.contact{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .row{color:var(--ink)}
+  .row-split{grid-template-columns:1fr}
+  .row-logo{grid-column:1;grid-row:1;max-width:220px}
+  .row-text{grid-row:2}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
@@ -287,6 +300,27 @@ footer a:hover{background:var(--acid);color:var(--ink)}
           <div class="row-body"><div class="row-inner"><div class="row-content">
           <p>Aide aux démarches, signatures de convention, aides techniques : un soutien entre égaux, jamais de charité.</p>
           <a class="link" href="#contact">( En savoir plus )</a>
+          </div></div></div>
+        </div>
+        <div class="row" tabindex="0" role="button" aria-expanded="false">
+          <h3>Projet Bedbug</h3>
+          <div class="row-body"><div class="row-inner"><div class="row-content">
+          <div class="row-split">
+            <div class="row-logo"><img src="gallerie/logo bedbug.png" width="1000" height="1000" alt="Logo du projet Bedbug" onerror="this.remove()"></div>
+            <div class="row-text">          <p>
+            <span>Nous récupérons de vieux ordinateurs pour en faire des cybercafés, et pour les donner à titre individuel à des personnes prises dans la fracture numérique.</span>
+            <span>Sur un smartphone, l’interface ne laisse pas aux gens la possibilité d’utiliser le numérique comme un outil : elles et ils n’y sont que des consommateur·ices.</span>
+            <span>Bedbug vise à réduire la fracture numérique et à rendre les gens autonomes. Nous proposons aussi des formations aux programmes de base, comme la rédaction de texte et le travail visuel, ainsi qu’à la compréhension de l’environnement numérique actuel, hors Gafam et hors réseaux sociaux.</span>
+            <span>Les cybercafés servent aussi à faire avancer les gens dans leurs démarches.</span>
+          </p>
+          <div class="row-actions">
+            <a class="link" href="mailto:collectifcendres@proton.me?subject=Projet%20Bedbug%20-%20Je%20donne%20un%20ordinateur&body=Bonjour%2C%0D%0A%0D%0AJe%20souhaite%20donner%20un%20ordinateur%20au%20projet%20Bedbug.%0D%0A%0D%0AType%20d%27ordinateur%20%28marque%2C%20%C3%A2ge%2C%20%C3%A9tat%29%20%3A%0D%0AVille%20%3A%0D%0A%0D%0AMerci%20%21">( Donner un ordinateur )</a>
+            <a class="link" href="mailto:collectifcendres@proton.me?subject=Projet%20Bedbug%20-%20Je%20demande%20un%20ordinateur&body=Bonjour%2C%0D%0A%0D%0AJe%20souhaite%20demander%20un%20ordinateur%20au%20projet%20Bedbug.%0D%0A%0D%0AMon%20besoin%20%28d%C3%A9marches%2C%20formation%2C%20usage...%29%20%3A%0D%0AVille%20%3A%0D%0A%0D%0AMerci%20%21">( Demander un ordinateur )</a>
+            <a class="link" href="mailto:collectifcendres@proton.me?subject=Projet%20Bedbug">( Écrire un mail )</a>
+          </div>
+          
+            </div>
+          </div>
           </div></div></div>
         </div>
       </div>
