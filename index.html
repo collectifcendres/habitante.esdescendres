@@ -153,10 +153,15 @@ section{padding:56px 0;border-top:var(--b) solid var(--ink);scroll-margin-top:12
 .row p span:first-child{margin-top:0}
 .row .link{display:inline-block;margin-top:18px;opacity:0;transition:opacity .35s}
 
+/* Projet Bedbug en rose : titre rose au repos, texte rose sur fond noir à l'ouverture */
+.row-pink{--accent:#ff2e7e;color:var(--accent)}
+.row-pink h3,.row-pink .link{color:var(--accent)}  /* titre et liens en rose */
+.row-pink p,.row-pink p span{color:#fff}        /* texte en blanc */
+
 /* Projet Bedbug : texte à gauche, logo carré (1000 × 1000 px) à droite */
 .row-split{display:grid;grid-template-columns:minmax(0,1fr) clamp(160px,22vw,260px);gap:28px;align-items:start}
 .row-text{grid-column:1;grid-row:1}
-.row-logo{grid-column:2;grid-row:1;position:relative;width:100%;aspect-ratio:1/1;border:var(--b) dashed var(--acid);opacity:0;transition:opacity .35s}
+.row-logo{grid-column:2;grid-row:1;position:relative;width:100%;aspect-ratio:1/1;border:var(--b) dashed var(--accent,var(--acid));opacity:0;transition:opacity .35s}
 .row-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .row-logo:has(img){border-style:solid;border-color:transparent}  /* le cadre en pointillés (emplacement vide) disparaît dès que l'image est chargée */
 
@@ -164,11 +169,11 @@ section{padding:56px 0;border-top:var(--b) solid var(--ink);scroll-margin-top:12
 .row-actions .link{margin-top:0}
 
 /* Ouverture : clic ou touche (.open), navigation au clavier, et survol (souris uniquement) */
-.row.open,.row:focus-visible,.row:has(:focus-visible){background:var(--ink);color:var(--acid)}
+.row.open,.row:focus-visible,.row:has(:focus-visible){background:var(--ink);color:var(--accent,var(--acid))}
 .row.open .row-body,.row:focus-visible .row-body,.row:has(:focus-visible) .row-body{grid-template-rows:1fr}
 .row.open p,.row.open .link,.row.open .row-logo,.row:focus-visible p,.row:focus-visible .link,.row:focus-visible .row-logo,.row:has(:focus-visible) p,.row:has(:focus-visible) .link,.row:has(:focus-visible) .row-logo{opacity:1}
 @media (hover:hover){
-  .row:hover{background:var(--ink);color:var(--acid)}
+  .row:hover{background:var(--ink);color:var(--accent,var(--acid))}
   .row:hover .row-body{grid-template-rows:1fr}
   .row:hover p,.row:hover .link,.row:hover .row-logo{opacity:1}
 }
@@ -206,6 +211,7 @@ footer a:hover{background:var(--acid);color:var(--ink)}
   .about,.contact{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .row{color:var(--ink)}
+  .row-pink{color:var(--accent)}
   .row-split{grid-template-columns:1fr}
   .row-logo{grid-column:1;grid-row:1;max-width:220px}
   .row-text{grid-row:2}
@@ -302,11 +308,11 @@ footer a:hover{background:var(--acid);color:var(--ink)}
           <a class="link" href="#contact">( En savoir plus )</a>
           </div></div></div>
         </div>
-        <div class="row" tabindex="0" role="button" aria-expanded="false">
+        <div class="row row-pink" tabindex="0" role="button" aria-expanded="false">
           <h3>Projet Bedbug</h3>
           <div class="row-body"><div class="row-inner"><div class="row-content">
           <div class="row-split">
-            <div class="row-logo"><img src="gallerie/logo bedbug.png" width="1000" height="1000" alt="Logo du projet Bedbug" onerror="this.remove()"></div>
+            <div class="row-logo"><img src="gallerie/logo%20bedbug.png" width="1000" height="1000" alt="Logo du projet Bedbug" onerror="this.remove()"></div>
             <div class="row-text">          <p>
             <span>Nous récupérons de vieux ordinateurs pour en faire des cybercafés, et pour les donner à titre individuel à des personnes prises dans la fracture numérique.</span>
             <span>Sur un smartphone, l’interface ne laisse pas aux gens la possibilité d’utiliser le numérique comme un outil : elles et ils n’y sont que des consommateur·ices.</span>
