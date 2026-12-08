@@ -27,7 +27,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  background:var(--acid);
+  background:var(--paper);
   color:var(--ink);
   font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:15px;
@@ -132,12 +132,14 @@ section{padding:56px 0;border-top:var(--b) solid var(--ink);scroll-margin-top:12
 .card:nth-child(4){--fb:linear-gradient(170deg,#04520f,#0a0a0a)}
 .card p.small{margin-top:14px;font-weight:500}
 
-/* Galerie défilante */
+/* Galerie défilante
+   Les photos sont des <div> avec une image de fond (et non des balises <img>) : Google Images n'indexe pas ces images.
+   Le script en bas de page règle leur proportion d'après la vraie taille de chaque photo. */
 .gallery{padding:40px 0;overflow:hidden}
 .gallery-track{display:flex;width:max-content;margin-left:calc(-1 * var(--pad));animation:gallery-scroll 70s linear infinite}
 .gallery:hover .gallery-track{animation-play-state:paused}
 .gallery-set{display:flex;gap:12px;padding-right:12px}
-.gallery-set img{display:block;height:clamp(180px,26vw,300px);width:auto;border:var(--b) solid var(--ink);box-shadow:5px 5px 0 var(--ink);flex:none}
+.photo{display:block;flex:none;height:clamp(180px,26vw,300px);aspect-ratio:3/2;background-color:#d9d6cb;background-size:cover;background-position:center;background-repeat:no-repeat;border:var(--b) solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
 @keyframes gallery-scroll{to{transform:translateX(-50%)}}
 
 /* Nos actions : chaque case est repliée (titre seul, même hauteur partout) et se déroule au survol */
@@ -249,7 +251,7 @@ footer a:hover{background:var(--acid);color:var(--ink)}
     <div class="hero">
       <h1>Habitant.es<br>Des Cendres.</h1>
     </div>
-    <div class="hero-visual"><img class="hero-img" src="Sans titre-2.png" alt="Illustration du collectif Habitant.es des Cendres"></div>
+    <div class="hero-visual"><img class="hero-img" src="Sans titre-2.png" alt="Logo du collectif Habitant.es des Cendres"></div>
     <p class="small tag">Un toit pour toustes, avec ou sans papiers.<br>Pas de murs vides pendant que des gens dorment dehors.</p>
 
     <section id="association" class="about">
@@ -273,8 +275,8 @@ footer a:hover{background:var(--acid);color:var(--ink)}
 
     <section class="gallery" aria-label="Galerie photo">
       <div class="gallery-track">
-        <div class="gallery-set"><img src="gallerie/gallerie%20(1).jpg" alt="Photo 1 du collectif" decoding="async"><img src="gallerie/gallerie%20(2).jpg" alt="Photo 2 du collectif" decoding="async"><img src="gallerie/gallerie%20(3).jpg" alt="Photo 3 du collectif" decoding="async"><img src="gallerie/gallerie%20(4).jpg" alt="Photo 4 du collectif" decoding="async"><img src="gallerie/gallerie%20(5).jpg" alt="Photo 5 du collectif" decoding="async"><img src="gallerie/gallerie%20(6).jpg" alt="Photo 6 du collectif" decoding="async"><img src="gallerie/gallerie%20(7).jpg" alt="Photo 7 du collectif" decoding="async"><img src="gallerie/gallerie%20(8).jpg" alt="Photo 8 du collectif" decoding="async"><img src="gallerie/gallerie%20(9).jpg" alt="Photo 9 du collectif" decoding="async"><img src="gallerie/gallerie%20(10).jpeg" alt="Photo 10 du collectif" decoding="async"><img src="gallerie/gallerie%20(11).jpeg" alt="Photo 11 du collectif" decoding="async"><img src="gallerie/gallerie%20(12).jpeg" alt="Photo 12 du collectif" decoding="async"></div>
-        <div class="gallery-set" aria-hidden="true"><img src="gallerie/gallerie%20(1).jpg" alt="" decoding="async"><img src="gallerie/gallerie%20(2).jpg" alt="" decoding="async"><img src="gallerie/gallerie%20(3).jpg" alt="" decoding="async"><img src="gallerie/gallerie%20(4).jpg" alt="" decoding="async"><img src="gallerie/gallerie%20(5).jpg" alt="" decoding="async"><img src="gallerie/gallerie%20(6).jpg" alt="" decoding="async"><img src="gallerie/gallerie%20(7).jpg" alt="" decoding="async"><img src="gallerie/gallerie%20(8).jpg" alt="" decoding="async"><img src="gallerie/gallerie%20(9).jpg" alt="" decoding="async"><img src="gallerie/gallerie%20(10).jpeg" alt="" decoding="async"><img src="gallerie/gallerie%20(11).jpeg" alt="" decoding="async"><img src="gallerie/gallerie%20(12).jpeg" alt="" decoding="async"></div>
+        <div class="gallery-set"><div class="photo" data-src="gallerie/gallerie%20(1).jpg" role="img" aria-label="Photo 1 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(2).jpg" role="img" aria-label="Photo 2 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(3).jpg" role="img" aria-label="Photo 3 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(4).jpg" role="img" aria-label="Photo 4 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(5).jpg" role="img" aria-label="Photo 5 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(6).jpg" role="img" aria-label="Photo 6 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(7).jpg" role="img" aria-label="Photo 7 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(8).jpg" role="img" aria-label="Photo 8 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(9).jpg" role="img" aria-label="Photo 9 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(10).jpeg" role="img" aria-label="Photo 10 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(11).jpeg" role="img" aria-label="Photo 11 du collectif"></div><div class="photo" data-src="gallerie/gallerie%20(12).jpeg" role="img" aria-label="Photo 12 du collectif"></div></div>
+        <div class="gallery-set" aria-hidden="true"><div class="photo" data-src="gallerie/gallerie%20(1).jpg"></div><div class="photo" data-src="gallerie/gallerie%20(2).jpg"></div><div class="photo" data-src="gallerie/gallerie%20(3).jpg"></div><div class="photo" data-src="gallerie/gallerie%20(4).jpg"></div><div class="photo" data-src="gallerie/gallerie%20(5).jpg"></div><div class="photo" data-src="gallerie/gallerie%20(6).jpg"></div><div class="photo" data-src="gallerie/gallerie%20(7).jpg"></div><div class="photo" data-src="gallerie/gallerie%20(8).jpg"></div><div class="photo" data-src="gallerie/gallerie%20(9).jpg"></div><div class="photo" data-src="gallerie/gallerie%20(10).jpeg"></div><div class="photo" data-src="gallerie/gallerie%20(11).jpeg"></div><div class="photo" data-src="gallerie/gallerie%20(12).jpeg"></div></div>
       </div>
     </section>
 
@@ -415,6 +417,19 @@ document.querySelectorAll(".row").forEach(r => {
   r.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target === r) { e.preventDefault(); toggle(); }
   });
+});
+
+// Galerie : chaque photo est chargée en mémoire (hors page) pour lire sa taille réelle, puis posée en image de fond.
+// Résultat : les photos gardent leurs proportions, mais ne sont pas des balises <img> et ne sont donc pas indexées par Google Images.
+document.querySelectorAll(".photo").forEach(el => {
+  const src = el.dataset.src;
+  const probe = new Image();
+  probe.onload = () => {
+    el.style.aspectRatio = probe.naturalWidth + " / " + probe.naturalHeight;
+    el.style.backgroundImage = 'url("' + src + '")';
+  };
+  probe.onerror = () => el.remove();   // photo introuvable : on la retire plutôt que d'afficher un cadre vide
+  probe.src = src;
 });
 
 // Parallaxe : la texture de maisons défile à 30 % de la vitesse de la page (réglable via --bg-speed dans le CSS).
